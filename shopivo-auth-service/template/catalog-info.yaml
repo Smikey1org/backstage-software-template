@@ -1,0 +1,19 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: ${{values.project_name}}-${{values.app_name}}-service
+  description: ${{values.project_name}} ${{values.app_name}} microservice built with Typescript, Express and PostgreSQL.
+  links:
+    - title: ${{ values.project_name | capitalize }} ${{ values.app_name | capitalize }} API
+      url: http://${{values.app_name}}.${{values.project_name}}.online
+  annotations:
+    github.com/project-slug: Smikey1org/${{values.project_name}}-${{values.app_name}}-service
+    backstage.io/techdocs-ref: dir:.
+spec:
+  # Allowed: service, website, library
+  type: service
+
+  owner: ${{values.project_name}}-${{values.app_name}}-team
+
+  # Allowed: experimental, production, deprecated
+  lifecycle: experimental
