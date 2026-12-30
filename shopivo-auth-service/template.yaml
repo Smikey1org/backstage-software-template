@@ -3,7 +3,7 @@ kind: Template
 metadata:
   name: shopivo-auth-service
   title: Shopivo Auth Service
-  description: Provisions a microservice application
+  description: Create a microservice application
 spec:
   owner: shopivo-auth-team
   type: service
@@ -51,8 +51,8 @@ spec:
       input:
         allowedHosts:
           - github.com
-        description: This is ${{ parameters.component_id }}
-        repoUrl: github.com?owner=ricardoandre-97&repo=${{parameters.component_id}}
+        description: This is ${{parameters.project_id}} ${{ parameters.component_id }} service
+        repoUrl: github.com?owner=smikey1org&repo=${{parameters.project_id}}-${{parameters.component_id}}-service
         protectDefaultBranch: false
         repoVisibility: public
 
