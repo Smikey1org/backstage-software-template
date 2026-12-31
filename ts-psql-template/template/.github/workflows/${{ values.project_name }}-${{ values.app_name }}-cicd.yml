@@ -4,7 +4,7 @@ name: ${{ values.project_name | capitalize }}-${{ values.app_name | capitalize }
 on:
   push:
     branches:
-      - qa
+      - main
     paths:
       - "src/**"
       - "tests/**"
