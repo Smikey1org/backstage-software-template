@@ -1,5 +1,0 @@
-This is random text as testing for project name --> ${{values.project_name}}
-for componenet --> ${{values.app_name}} for environment --> ${{values.environment}}
-
-So final will be: 
-${{values.project_name}}-${{values.app_name}}-service-${{values.environment}}

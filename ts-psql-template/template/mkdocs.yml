@@ -1,0 +1,21 @@
+
+site_name: ${{ values.project_name | capitalize }} ${{ values.app_name | capitalize }} Service
+site_description: Technical documentation for ${{ values.project_name | capitalize }} ${{ values.app_name | capitalize }} Microservice
+repo_url: https://github.com/Smikey1org/${{values.project_name}}-${{values.app_name}}-service
+edit_uri: edit/main/docs/
+
+plugins:
+  - techdocs-core
+
+nav:
+  - Overview:
+      - Introduction: index.md
+      - Architecture: architecture.md
+
+  - Development:
+      - Local Development: development.md
+      - API Reference: api-reference.md
+
+  - Operations:
+      - Deployment: deployment.md
+      - Troubleshooting: troubleshooting.md
