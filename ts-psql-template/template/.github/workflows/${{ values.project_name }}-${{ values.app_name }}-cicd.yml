@@ -335,7 +335,7 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: .
-          platforms: linux/amd64
+          platforms: linux/arm64,linux/amd64
           load: true
           push: false
           tags: |
@@ -476,7 +476,7 @@ jobs:
       # --------------------------------------------------------
       # DOWNLOAD ARGO CD CLI
       # --------------------------------------------------------
-      
+
       - name: Install Argo CD CLI
         shell: bash
         run: |
@@ -492,6 +492,10 @@ jobs:
 
           mv "$RUNNER_TEMP/argocd" "$HOME/bin/argocd"
 
+          # Add to current shell PATH
+          export PATH="$HOME/bin:$PATH"
+
+          # Add to subsequent GitHub Actions steps
           echo "$HOME/bin" >> "$GITHUB_PATH"
 
           echo "Verifying Argo CD CLI..."
