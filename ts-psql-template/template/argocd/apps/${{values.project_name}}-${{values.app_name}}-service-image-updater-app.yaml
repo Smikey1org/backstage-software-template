@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ${{values.project_name}}-${{values.app_name}}-service-image-updater-app
+  namespace: argocd
+
+spec:
+  project: default
+
+  source:
+    repoURL: https://github.com/Smikey1org/${{values.project_name}}-${{values.app_name}}-service.git
+    targetRevision: main
+    path: argocd/image-updater
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ${{values.project_name}}
+
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true

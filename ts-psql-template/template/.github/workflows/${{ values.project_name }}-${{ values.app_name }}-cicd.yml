@@ -12,7 +12,7 @@ on:
       - "Dockerfile"
       - "package.json"
       - "package-lock.json"
-      - ".github/workflows/ci.yml"
+      - ".github/workflows/${{ values.project_name }}-${{ values.app_name }}-cicd.yml"
 
 # Default: minimum permissions
 permissions:
@@ -523,22 +523,22 @@ jobs:
         shell: bash
         run: |
           argocd app create \
-            ${{ values.project_name }}-${{ values.app_name }}-service \
+            ${{ values.project_name }}-${{ values.app_name }}-service-app \
             --file argocd/apps/${{ values.project_name }}-${{ values.app_name }}-service-app.yml \
             --upsert
 
       # --------------------------------------------------------
-      # APPLY IMAGE UPDATER RESOURCE
+      # APPLY IMAGE UPDATER APP
       # --------------------------------------------------------
-
-      - name: Apply Image Updater
+      - name: Create Argo CD Image Updater Application
         shell: bash
         run: |
           argocd app create \
-            ${{ values.project_name }}-${{ values.app_name }}-service-image-updater \
-            --file argocd/apps/${{ values.project_name }}-${{ values.app_name }}-service-image-updater.yaml \
+            ${{ values.project_name }}-${{ values.app_name }}-service-image-updater-app \
+            --file argocd/image-updater/${{ values.project_name }}-${{ values.app_name }}-service-image-updater-app.yaml \
             --upsert
 
+ 
       # --------------------------------------------------------
       # SYNC APPLICATION
       # --------------------------------------------------------
@@ -547,9 +547,12 @@ jobs:
         shell: bash
         run: |
           argocd app sync \
-            ${{ values.project_name }}-${{ values.app_name }}-service
+            ${{ values.project_name }}-${{ values.app_name }}-service-app
+
+          argocd app sync \
+            ${{ values.project_name }}-${{ values.app_name }}-service-image-updater-app
 
           argocd app wait \
-            ${{ values.project_name }}-${{ values.app_name }}-service \
+            ${{ values.project_name }}-${{ values.app_name }}-service-app \
             --health \
             --timeout 180

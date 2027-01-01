@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: ${{values.project_name}}-${{values.app_name}}-app
+  name: ${{values.project_name}}-${{values.app_name}}-service-app
   namespace: argocd
 
 spec:
