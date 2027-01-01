@@ -458,7 +458,7 @@ jobs:
 
   cd:
     name: CD - Deploy through Argo CD
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
 
     needs:
       - docker
@@ -493,7 +493,7 @@ jobs:
       - name: Argo CD Login
         shell: bash
         run: |
-          argocd login argocd.shopivo.online:80 \
+          argocd login argocd-server.argocd \
             --plaintext \
             --grpc-web \
             --username "${{ '${{ secrets.ARGOCD_USERNAME }}' }}" \

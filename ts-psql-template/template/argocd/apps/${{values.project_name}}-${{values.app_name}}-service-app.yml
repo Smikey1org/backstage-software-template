@@ -17,8 +17,9 @@ spec:
     namespace: ${{values.project_name}}
 
   syncPolicy:
-    automated:
-      prune: true
-      selfHeal: true
+    # It means manual sync, uncomment below for automated sync
+    # automated:
+    #   prune: true
+    #   selfHeal: true
     syncOptions:
       - CreateNamespace=true
