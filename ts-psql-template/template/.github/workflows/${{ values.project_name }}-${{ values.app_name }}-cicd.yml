@@ -535,7 +535,7 @@ jobs:
         run: |
           argocd app create \
             ${{ values.project_name }}-${{ values.app_name }}-service-image-updater-app \
-            --file argocd/image-updater/${{ values.project_name }}-${{ values.app_name }}-service-image-updater-app.yaml \
+            --file argocd/apps/${{ values.project_name }}-${{ values.app_name }}-service-image-updater-app.yaml \
             --upsert
 
  
