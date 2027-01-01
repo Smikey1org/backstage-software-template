@@ -476,15 +476,27 @@ jobs:
       # --------------------------------------------------------
       # DOWNLOAD ARGO CD CLI
       # --------------------------------------------------------
-
+      
       - name: Install Argo CD CLI
         shell: bash
         run: |
-          curl -fsSL -o argocd \
+          mkdir -p "$HOME/bin"
+
+          echo "Downloading Argo CD CLI..."
+
+          curl -fsSL --retry 3 \
+            -o "$RUNNER_TEMP/argocd" \
             https://github.com/argoproj/argo-cd/releases/latest/download/argocd-linux-amd64
 
-          chmod +x argocd
-          sudo mv argocd /usr/local/bin/argocd
+          chmod +x "$RUNNER_TEMP/argocd"
+
+          mv "$RUNNER_TEMP/argocd" "$HOME/bin/argocd"
+
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+
+          echo "Verifying Argo CD CLI..."
+
+          argocd version --client
 
       # --------------------------------------------------------
       # ARGO CD LOGIN
